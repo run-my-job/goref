@@ -1,13 +1,13 @@
 name: Tests
 
-on: [ push, pull_request ]
+on: [push, pull_request]
 
 jobs:
   unit-test-x64:
     strategy:
       matrix:
-        go: [ "1.21", "1.22", "1.23", "1.24" ]
-    runs-on: [ Linux, X64 ]
+        go: ["1.21", "1.22", "1.23", "1.24"]
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up Go
@@ -23,8 +23,8 @@ jobs:
   unit-test-arm:
     strategy:
       matrix:
-        go: [ "1.21", "1.22", "1.23", "1.24" ]
-    runs-on: [ ARM64 ] # It's OK under Linux or macOS
+        go: ["1.21", "1.22", "1.23", "1.24"]
+    runs-on: puzl-ubuntu-latest # It's OK under Linux or macOS
     steps:
       - uses: actions/checkout@v4
       - name: Set up Go
@@ -38,8 +38,8 @@ jobs:
         run: go test -bench=. -benchmem -run=none ./...
 
   codecov:
-    needs: [ unit-test-x64, unit-test-arm ]
-    runs-on: [ Linux, X64 ]
+    needs: [unit-test-x64, unit-test-arm]
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up Go
